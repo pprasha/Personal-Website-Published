@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puranjay Prashanth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #050a10;
+      --bg2:         #0b1220;
+      --bg3:         #0f1a2e;
+      --surface:     rgba(15,26,46,.7);
+      --border:      rgba(99,179,237,.12);
+      --accent:      #38bdf8;
+      --accent2:     #6366f1;
+      --accent3:     #22d3ee;
+      --text:        #e2e8f0;
+      --muted:       #64748b;
+      --glow:        0 0 40px rgba(56,189,248,.15);
+      --radius:      14px;
+      --transition:  .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise & Grid Texture ─────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56,189,248,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Ambient Blobs ────────────────────────────────── */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 600px; height: 600px; background: #38bdf8; top: -200px; left: -200px; animation-duration: 22s; }
+    .blob-2 { width: 500px; height: 500px; background: #6366f1; bottom: -100px; right: -150px; animation-duration: 18s; animation-delay: -8s; }
+    .blob-3 { width: 300px; height: 300px; background: #22d3ee; top: 50%; left: 50%; animation-duration: 25s; animation-delay: -4s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ── Navigation ───────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(5,10,16,.75);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .3px;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+      border-radius: 1px;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── Layout ───────────────────────────────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 68px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .35rem .9rem;
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+      animation: fadeUp .8s both;
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.3); }
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      animation: fadeUp .8s .1s both;
+    }
+
+    .hero-name span {
+      background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: 1rem;
+      animation: fadeUp .8s .2s both;
+    }
+
+    .hero-title strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .hero-summary {
+      max-width: 580px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+      line-height: 1.8;
+      animation: fadeUp .8s .3s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      animation: fadeUp .8s .4s both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1.6rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 0 30px rgba(56,189,248,.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(56,189,248,.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      animation: fadeUp .8s .5s both;
+    }
+
+    .stat { display: flex; flex-direction: column; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .25rem; text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── Section Header ───────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: .5rem;
+    }
+
+    /* ── Cards ────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .card:hover { border-color: rgba(56,189,248,.3); transform: translateY(-3px); box-shadow: var(--glow); }
+    .card:hover::before { opacity: 1; }
+
+    /* ── Experience Timeline ──────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2rem;
+      position: relative;
+    }
+
+    @media (max-width: 640px) {
+      .timeline-item { grid-template-columns: 1fr; gap: .5rem; }
+    }
+
+    .timeline-date {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: .2rem;
+    }
+
+    .timeline-date .year {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
+    }
+
+    .timeline-date .label {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: .15rem;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .timeline-content { position: relative; }
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      left: -1.1rem;
+      top: .6rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-company {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .timeline-org {
+      font-size: .8rem;
+      font-weight: 600;
+      padding: .2rem .7rem;
+      border-radius: 999px;
+      background: rgba(56,189,248,.1);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,.2);
+    }
+
+    .timeline-bullets {
+      list-style: none;
+      margin-top: .75rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+
+    .timeline-bullets li {
+      font-size: .9rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .timeline-bullets li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── Projects Grid ────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(56,189,248,.04), rgba(99,102,241,.04));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .project-card:hover { border-color: rgba(56,189,248,.3); transform: translateY(-4px); box-shadow: var(--glow); }
+    .project-card:hover::after { opacity: 1; }
+
+    .project-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56,189,248,.15), rgba(99,102,241,.15));
+      border: 1px solid rgba(56,189,248,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .project-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .project-desc { font-size: .875rem; color: var(--muted); line-height: 1.6; flex: 1; }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: .72rem;
+      font-weight: 500;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      background: rgba(99,102,241,.1);
+      color: #a5b4fc;
+      border: 1px solid rgba(99,102,241,.2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-links {
+      display: flex;
+      gap: .75rem;
+      margin-top: .25rem;
+    }
+
+    .project-link {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+      transition: color var(--transition);
+    }
+    .project-link:hover { color: var(--accent3); }
+
+    /* ── Skills ───────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-category { }
+
+    .skill-cat-title {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .skill-pill {
+      font-size: .82rem;
+      font-weight: 500;
+      padding: .4rem .85rem;
+      border-radius: 999px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56,189,248,.08);
+    }
+
+    /* ── Leadership ───────────────────────────────────── */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .leadership-card { }
+
+    .leadership-icon {
+      font-size: 1.5rem;
+      margin-bottom: .75rem;
+    }
+
+    .leadership-title { font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+    .leadership-org { font-size: .8rem; color: var(--accent); font-weight: 600; margin-bottom: .75rem; }
+    .leadership-bullets { list-style: none; display: flex; flex-direction: column; gap: .35rem; }
+    .leadership-bullets li { font-size: .875rem; color: var(--muted); padding-left: 1rem; position: relative; }
+    .leadership-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+    /* ── Accomplishments ──────────────────────────────── */
+    .accolades-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .accolade {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: 1rem 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px);
+      transition: var(--transition);
+    }
+    .accolade:hover { border-color: rgba(56,189,248,.3); }
+    .accolade-icon { font-size: 1.3rem; }
+    .accolade-text { font-size: .9rem; font-weight: 600; color: var(--text); }
+
+    /* ── Contact ──────────────────────────────────────── */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-card {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 3rem;
+    }
+
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      margin: 1.5rem 0 2rem;
+      padding: .75rem 1.5rem;
+      border: 1px solid rgba(56,189,248,.25);
+      border-radius: 999px;
+      background: rgba(56,189,248,.07);
+      transition: var(--transition);
+    }
+    .contact-email:hover {
+      background: rgba(56,189,248,.15);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(56,189,248,.2);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .55rem 1.1rem;
+      border-radius: 999px;
+      font-size: .83rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      color: var(--text);
+      border-color: rgba(56,189,248,.3);
+      background: rgba(56,189,248,.07);
+      transform: translateY(-2px);
+    }
+
+    /* ── Footer ───────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ── Animations ───────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Divider ──────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 2rem;
+    }
+
+    /* ── Responsive ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      .contact-card { padding: 2rem 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-date { align-items: flex-start; }
+    }
+
+    /* ── Scrollbar ────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <a class="nav-logo" href="#hero">PP</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section id="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for opportunities
+    </div>
+
+    <h1 class="hero-name">
+      <span>Puranjay</span><br />Prashanth
+    </h1>
+
+    <p class="hero-title">
+      ECE Honors @ <strong>UT Austin</strong> &nbsp;·&nbsp; Robotics &amp; Autonomous Systems
+    </p>
+
+    <p class="hero-summary">
+      Building the physical AI layer — from ROS 2 state machines and CUDA-accelerated vision pipelines to embedded sensor fusion systems, autonomous vehicles, and lunar terrain displays for NASA.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="mailto:puranjay@utexas.edu" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Get in Touch
+      </a>
+      <a href="https://github.com/pprasha" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/puranjay-prashanth/" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">4.0</span>
+        <span class="stat-label">GPA at UT Austin</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">4k+</span>
+        <span class="stat-label">Students Taught</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">90</span>
+        <span class="stat-label">FRC Team Members Led</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">NASA</span>
+        <span class="stat-label">Intern Alumni</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Experience ── -->
+  <section id="experience">
+    <div class="section-header reveal">
+      <span class="section-tag">// experience</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">Where I've Worked</h2>
+
+    <div class="timeline" style="margin-top: 2.5rem;">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="year">11/2025 – Now</span>
+          <span class="label">Full-time Intern</span>
+        </div>
+        <div class="card timeline-content">
+          <div class="timeline-company">
+            <span class="timeline-role">Software Engineering Intern</span>
+            <span class="timeline-org">CogniEdge.ai</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Engineered high-concurrency ROS 2 state machines on NVIDIA Orin with thread prioritization and CUDA-accelerated vision services achieving &lt;200ms latency for autonomous multi-robot handoffs.</li>
+            <li>Developed fail-operational system with multi-sensor integration and embedded security protocols ensuring deterministic "Slow-Safe" defaults during signal degradation.</li>
+          </ul>
+          <div class="tech-tags" style="margin-top: 1rem;">
+            <span class="tag">ROS 2</span><span class="tag">NVIDIA Orin</span><span class="tag">CUDA</span><span class="tag">Physical AI</span><span class="tag">Embedded Security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="year">08/2025 – Now</span>
+          <span class="label">Research Lab</span>
+        </div>
+        <div class="card timeline-content">
+          <div class="timeline-company">
+            <span class="timeline-role">Data/Sensor Lead, CAV</span>
+            <span class="timeline-org">EcoCAR Lab</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Developing advanced driver-assistance features using C++, Simulink, ASM/dSPACE, CANdb++, Vector Logger, RTMaps, and sensor fusion techniques.</li>
+          </ul>
+          <div class="tech-tags" style="margin-top: 1rem;">
+            <span class="tag">C++</span><span class="tag">Simulink</span><span class="tag">CAN Bus</span><span class="tag">RTMaps</span><span class="tag">Sensor Fusion</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="year">10/2025 – Now</span>
+          <span class="label">Research</span>
+        </div>
+        <div class="card timeline-content">
+          <div class="timeline-company">
+            <span class="timeline-role">Undergraduate Research Assistant</span>
+            <span class="timeline-org">NETL @ UT Austin</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>System monitoring and data engineering with 99.9% uptime for complex nuclear research environments.</li>
+            <li>Hardware-software integration leveraging 50+ GB sensor data processing; completed R-Badge radiation safety certification.</li>
+          </ul>
+          <div class="tech-tags" style="margin-top: 1rem;">
+            <span class="tag">Data Engineering</span><span class="tag">System Monitoring</span><span class="tag">HW/SW Integration</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-date">
+          <span class="year">06/2024 – 08/2024</span>
+          <span class="label">Summer Internship</span>
+        </div>
+        <div class="card timeline-content">
+          <div class="timeline-company">
+            <span class="timeline-role">Summer Robotics Intern</span>
+            <span class="timeline-org">NASA</span>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Designed the EdgeKey Display unit for NASA's Lunar Terrain Vehicle with strict mission specifications and custom circuitry.</li>
+            <li>Integrated design and manufacturing using Fusion 360, KiCad, and 3D printing workflows.</li>
+          </ul>
+          <div class="tech-tags" style="margin-top: 1rem;">
+            <span class="tag">KiCad</span><span class="tag">Fusion 360</span><span class="tag">3D Printing</span><span class="tag">Custom Circuitry</span><span class="tag">LTV</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Projects ── -->
+  <section id="projects">
+    <div class="section-header reveal">
+      <span class="section-tag">// projects</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">Things I've Built</h2>
+
+    <div class="projects-grid" style="margin-top: 2.5rem;">
+
+      <div class="project-card reveal">
+        <div class="project-icon">🏫</div>
+        <h3 class="project-title">PISD School App</h3>
+        <p class="project-desc">Communication platform serving 30,000+ students, parents, and staff with schedules, food data, and emergency notifications. Published on App Store & Google Play.</p>
+        <div class="tech-tags">
+          <span class="tag">React JS</span><span class="tag">Firebase</span><span class="tag">JavaScript</span><span class="tag">CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/pprasha/PISD-App" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://apps.apple.com/us/app/prosper-isd-tx/id6502292274" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            App Store
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">📦</div>
+        <h3 class="project-title">QR Boxes</h3>
+        <p class="project-desc">Full-stack inventory tracking system using QR/barcode technology, containerized with Docker and orchestrated on Kubernetes with a FastAPI backend.</p>
+        <div class="tech-tags">
+          <span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">FastAPI</span><span class="tag">React</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/pprasha/QR-Boxes" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">💊</div>
+        <h3 class="project-title">Medicine Reminder System</h3>
+        <p class="project-desc">ESP32-based embedded system for medication schedule reminders with RTC, buzzer, and OLED display — featuring over-the-air (OTA) remote software updates.</p>
+        <div class="tech-tags">
+          <span class="tag">ESP32</span><span class="tag">OTA Updates</span><span class="tag">OLED</span><span class="tag">RTC</span><span class="tag">Embedded C</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/pprasha/Medicine-Reminder" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🚁</div>
+        <h3 class="project-title">Drone Bidirectional Propulsion</h3>
+        <p class="project-desc">Independent research culminating in a 17-page technical paper on a novel bidirectional propulsion system designed to improve drone maneuverability and efficiency.</p>
+        <div class="tech-tags">
+          <span class="tag">Research</span><span class="tag">Aerospace</span><span class="tag">Mechanical Design</span><span class="tag">Published Paper</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">🌤️</div>
+        <h3 class="project-title">Current Weather Extension</h3>
+        <p class="project-desc">Chrome extension providing real-time weather data based on the user's current location. Published on the Chrome Web Store.</p>
+        <div class="tech-tags">
+          <span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Geolocation API</span><span class="tag">Chrome Extension</span>
+        </div>
+        <div class="project-links">
+          <a href="https://chrome.google.com/webstore/detail/current-weather/mjkbbpnfhegiocdnalhgkehhnjjadnpa?hl=en" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Web Store
+          </a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-icon">✉️</div>
+        <h3 class="project-title">send-email-python</h3>
+        <p class="project-desc">Open-source Python package that simplifies sending emails programmatically. Available on PyPI for the developer community.</p>
+        <div class="tech-tags">
+          <span class="tag">Python</span><span class="tag">PyPI</span><span class="tag">Open Source</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/pprasha/send-email-python" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://pypi.org/project/send-email-python/" target="_blank" rel="noopener" class="project-link">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            PyPI
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Skills ── -->
+  <section id="skills">
+    <div class="section-header reveal">
+      <span class="section-tag">// skills</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">Technical Stack</h2>
+
+    <div class="skills-grid" style="margin-top: 2.5rem;">
+
+      <div class="card skill-category reveal">
+        <p class="skill-cat-title">Programming</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C / C++</span>
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">HTML &amp; CSS</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">Shell Scripting</span>
+          <span class="skill-pill">Linux</span>
+        </div>
+      </div>
+
+      <div class="card skill-category reveal">
+        <p class="skill-cat-title">Tools &amp; Platforms</p>
+        <div class="skill-pills">
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Kubernetes</span>
+          <span class="skill-pill">Firebase</span>
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">MATLAB</span>
+          <span class="skill-pill">PyTorch</span>
+          <span class="skill-pill">Pandas</span>
+          <span class="skill-pill">FastAPI</span>
+          <span class="skill-pill">Flask</span>
+          <span class="skill-pill">Django</span>
+          <span class="skill-pill">AWS</span>
+          <span class="skill-pill">OCI</span>
+          <span class="skill-pill">Postman</span>
+          <span class="skill-pill">RTMaps</span>
+        </div>
+      </div>
+
+      <div class="card skill-category reveal">
+        <p class="skill-cat-title">Hardware &amp; Embedded</p>
+        <div class="skill-pills">
+          <span class="skill-pill">ESP32</span>
+          <span class="skill-pill">Arduino</span>
+          <span class="skill-pill">NVIDIA Jetson</span>
+          <span class="skill-pill">CAN Bus</span>
+          <span class="skill-pill">KiCad</span>
+          <span class="skill-pill">3D Printing</span>
+          <span class="skill-pill">Fusion 360</span>
+          <span class="skill-pill">OnShape</span>
+          <span class="skill-pill">I2C</span>
+          <span class="skill-pill">Rapid Prototyping</span>
+        </div>
+      </div>
+
+      <div class="card skill-category reveal">
+        <p class="skill-cat-title">Robotics &amp; AI</p>
+        <div class="skill-pills">
+          <span class="skill-pill">ROS 2</span>
+          <span class="skill-pill">CUDA</span>
+          <span class="skill-pill">Sensor Fusion</span>
+          <span class="skill-pill">Simulink</span>
+          <span class="skill-pill">dSPACE</span>
+          <span class="skill-pill">Computer Vision</span>
+          <span class="skill-pill">Autonomous Systems</span>
+          <span class="skill-pill">Physical AI</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Leadership ── -->
+  <section id="leadership">
+    <div class="section-header reveal">
+      <span class="section-tag">// leadership</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">Leadership &amp; Impact</h2>
+
+    <div class="leadership-grid" style="margin-top: 2.5rem;">
+
+      <div class="card leadership-card reveal">
+        <div class="leadership-icon">🌍</div>
+        <h3 class="leadership-title">Project UCode</h3>
+        <p class="leadership-org">Co-Founder &amp; Board Member &nbsp;·&nbsp; 09/2022 – Present</p>
+        <ul class="leadership-bullets">
+          <li>Co-founded a nonprofit delivering accessible CS education globally through workshops and mentorship.</li>
+          <li>Helped teach 4,000+ students and built international partnerships to expand reach.</li>
+        </ul>
+      </div>
+
+      <div class="card leadership-card reveal">
+        <div class="leadership-icon">🤖</div>
+        <h3 class="leadership-title">FRC Robotics 9105 &amp; 5411</h3>
+        <p class="leadership-org">Team Captain &amp; Electrical Captain &nbsp;·&nbsp; 08/2021 – 05/2025</p>
+        <ul class="leadership-bullets">
+          <li>Led a 90-student team as Captain for the 2025 FRC season robot build.</li>
+          <li>Developed new CAN Bus and wiring protocols for efficient power transmission across the robot.</li>
+          <li>Awarded "Talon of the Year" for outstanding leadership and contributions.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Accomplishments ── -->
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-tag">// accomplishments</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">Awards &amp; Certifications</h2>
+
+    <div class="accolades-list" style="margin-top: 2rem;">
+      <div class="accolade reveal">
+        <span class="accolade-icon">🎓</span>
+        <span class="accolade-text">UT Austin — ECE Honors &nbsp;|&nbsp; 4.00 GPA</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">🏆</span>
+        <span class="accolade-text">Summa Cum Laude, Collin College A.S.</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">🎖️</span>
+        <span class="accolade-text">AP Scholar with Distinction</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">🏠</span>
+        <span class="accolade-text">TREC Real Estate Sales Agent License</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">🛸</span>
+        <span class="accolade-text">NASA Robotics Intern Alumni</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">☢️</span>
+        <span class="accolade-text">Radiation Safety Certified (R-Badge)</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">⭐</span>
+        <span class="accolade-text">FRC Talon of the Year</span>
+      </div>
+      <div class="accolade reveal">
+        <span class="accolade-icon">🎓</span>
+        <span class="accolade-text">Harvard CS50x &amp; CS50s Certified</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Contact ── -->
+  <section id="contact">
+    <div class="section-header reveal" style="justify-content: center;">
+      <span class="section-tag">// contact</span>
+    </div>
+    <h2 class="section-title reveal" style="text-align:center;">Let's Connect</h2>
+
+    <div class="card contact-card reveal">
+      <p style="color: var(--muted); font-size: .95rem;">
+        I'm always open to interesting projects, research collaborations, and internship opportunities. Whether it's robotics, embedded systems, or full-stack — let's talk.
+      </p>
+      <a href="mailto:puranjay@utexas.edu" class="contact-email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        puranjay@utexas.edu
+      </a>
+
+      <div class="social-links">
+        <a href="https://github.com/pprasha" target="_blank" rel="noopener" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/puranjay-prashanth/" target="_blank" rel="noopener" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://puranjayprashanth.medium.com/" target="_blank" rel="noopener" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+          Medium
+        </a>
+        <a href="https://developers.google.com/profile/u/115804634589906358407" target="_blank" rel="noopener" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google Dev
+        </a>
+        <a href="https://play.google.com/store/apps/dev?id=7393486108157923808" target="_blank" rel="noopener" class="social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.3.17.64.24.99.2l12.08-12.08L13.18 8.8 3.18 23.76zm17.46-10.98L17.5 11.1l-3.24 3.24 3.24 3.24 3.14-1.68c.9-.48.9-1.64 0-2.12zM3.38.24C3.08.08 2.74.01 2.39.05L14.47 12.1l-3.06 3.06L3.38.24zM2.39 23.95L14.47 11.9 2.39.05c-.5.08-.89.52-.89 1.05v21.8c0 .53.39.97.89 1.05z"/></svg>
+          Play Store
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>Built by <span>Puranjay Prashanth</span> &nbsp;·&nbsp; puranjay@utexas.edu &nbsp;·&nbsp; <span>UT Austin ECE '27</span></p>
+  </footer>
+
+  <script>
+    // Scroll-reveal
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Stagger children within grids
+    document.querySelectorAll('.projects-grid, .skills-grid, .leadership-grid, .accolades-list, .timeline').forEach(grid => {
+      Array.from(grid.children).forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.07}s`;
+      });
+    });
+  </script>
+</body>
+</html>
